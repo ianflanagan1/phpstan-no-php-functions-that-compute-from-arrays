@@ -1,0 +1,64 @@
+{
+    "name": "ianflanagan1/phpstan-no-array-functions",
+    "description": "PHPStan rule reporting PHP functions that compute from an array, for projects that use php-value-collections",
+    "type": "phpstan-extension",
+    "license": "MIT",
+    "keywords": [
+        "phpstan",
+        "phpstan-extension",
+        "phpstan-rule",
+        "collections",
+        "static analysis"
+    ],
+    "authors": [
+        {
+            "name": "Ian Flanagan"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ianflanagan1/phpstan-name-bans": "^0.1@dev",
+        "phpstan/phpstan": "^2.4"
+    },
+    "require-dev": {
+        "infection/infection": "^0.35",
+        "laravel/pint": "^1.32",
+        "nikic/php-parser": "^5.6",
+        "phpunit/phpunit": "^12.5"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "$HOME/projects/php/phpstan-name-bans"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "IanFlanagan\\PhpstanRules\\NoArrayFunctions\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "IanFlanagan\\PhpstanRules\\NoArrayFunctions\\Tests\\": "tests/"
+        },
+        "classmap": [
+            "tests/data/"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        },
+        "phpstan": {
+            "includes": [
+                "rules.neon"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "infection/extension-installer": false
+        },
+        "sort-packages": true
+    }
+}

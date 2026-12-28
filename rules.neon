@@ -1,0 +1,28 @@
+services:
+    noArrayFunctionsBan:
+        class: IanFlanagan\PhpstanRules\NoArrayFunctions\ArrayFunctionsBan
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedUsesRule
+        arguments:
+            ban: @noArrayFunctionsBan
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedFunctionCallablesRule
+        arguments:
+            ban: @noArrayFunctionsBan
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedMethodCallablesRule
+        arguments:
+            ban: @noArrayFunctionsBan
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedStaticMethodCallablesRule
+        arguments:
+            ban: @noArrayFunctionsBan
+        tags:
+            - phpstan.rules.rule
