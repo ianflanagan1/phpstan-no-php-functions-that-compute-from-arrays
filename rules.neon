@@ -1,28 +1,28 @@
 services:
-    noArrayFunctionsBan:
-        class: IanFlanagan\PhpstanRules\NoArrayFunctions\ArrayFunctionsBan
+    noPhpFunctionsThatComputeFromArraysBan:
+        class: IanFlanagan\PhpstanRules\NoPhpFunctionsThatComputeFromArrays\ArrayFunctionsBan
         autowired: false
     -
         class: IanFlanagan\PhpstanNameBans\BannedUsesRule
         arguments:
-            ban: @noArrayFunctionsBan
+            ban: @noPhpFunctionsThatComputeFromArraysBan
         tags:
             - phpstan.rules.rule
     -
         class: IanFlanagan\PhpstanNameBans\BannedFunctionCallablesRule
         arguments:
-            ban: @noArrayFunctionsBan
+            ban: @noPhpFunctionsThatComputeFromArraysBan
         tags:
             - phpstan.rules.rule
     -
         class: IanFlanagan\PhpstanNameBans\BannedMethodCallablesRule
         arguments:
-            ban: @noArrayFunctionsBan
+            ban: @noPhpFunctionsThatComputeFromArraysBan
         tags:
             - phpstan.rules.rule
     -
         class: IanFlanagan\PhpstanNameBans\BannedStaticMethodCallablesRule
         arguments:
-            ban: @noArrayFunctionsBan
+            ban: @noPhpFunctionsThatComputeFromArraysBan
         tags:
             - phpstan.rules.rule

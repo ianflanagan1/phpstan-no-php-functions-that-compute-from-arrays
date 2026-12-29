@@ -1,5 +1,5 @@
 {
-    "name": "ianflanagan1/phpstan-no-array-functions",
+    "name": "ianflanagan1/phpstan-no-php-functions-that-compute-from-arrays",
     "description": "PHPStan rule reporting PHP functions that compute from an array, for projects that use php-value-collections",
     "type": "phpstan-extension",
     "license": "MIT",
@@ -34,12 +34,12 @@
     ],
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoArrayFunctions\\": "src/"
+            "IanFlanagan\\PhpstanRules\\NoPhpFunctionsThatComputeFromArrays\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoArrayFunctions\\Tests\\": "tests/"
+            "IanFlanagan\\PhpstanRules\\NoPhpFunctionsThatComputeFromArrays\\Tests\\": "tests/"
         },
         "classmap": [
             "tests/data/"

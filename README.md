@@ -1,18 +1,18 @@
-# phpstan-no-array-functions
+# phpstan-no-php-functions-that-compute-from-arrays
 
 A PHPStan rule that reports PHP functions that compute from an array, for a project that uses [php-value-collections](https://github.com/ianflanagan1/php-value-collections), whose types have an operation for each.
 
 ## Installation
 
 ```sh
-composer require --dev ianflanagan1/phpstan-no-array-functions
+composer require --dev ianflanagan1/phpstan-no-php-functions-that-compute-from-arrays
 ```
 
 With [phpstan/extension-installer](https://github.com/phpstan/extension-installer) the package is enabled automatically. Otherwise, include it in your `phpstan.neon`:
 
 ```neon
 includes:
-    - vendor/ianflanagan1/phpstan-no-array-functions/rules.neon
+    - vendor/ianflanagan1/phpstan-no-php-functions-that-compute-from-arrays/rules.neon
 ```
 
 Requires PHP 8.3+ and PHPStan 2.4+.
@@ -21,19 +21,19 @@ Requires PHP 8.3+ and PHPStan 2.4+.
 
 | Identifier | Reports |
 |---|---|
-| `noArrayFunctions.use` | `count()`, `sizeof()`, `iterator_count()` |
-| `noArrayFunctions.use` | `in_array()` |
-| `noArrayFunctions.use` | `implode()`, `join()` |
-| `noArrayFunctions.use` | `range()` |
-| `noArrayFunctions.use` | `sort()`, `rsort()`, `usort()`, `asort()`, `arsort()`, `uasort()`, `ksort()`, `krsort()`, `uksort()`, `natsort()`, `natcasesort()` |
-| `noArrayFunctions.use` | `current()`, `pos()`, `key()`, `next()`, `prev()`, `reset()`, `end()` |
-| `noArrayFunctions.use` | `key_exists()` |
-| `noArrayFunctions.use` | `preg_grep()` |
-| `noArrayFunctions.use` | `shuffle()`, `array_rand()` |
-| `noArrayFunctions.use` | `compact()`, `extract()` |
-| `noArrayFunctions.use` | `max()` |
-| `noArrayFunctions.use` | `min()` |
-| `noArrayFunctions.use` | `array_*()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `count()`, `sizeof()`, `iterator_count()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `in_array()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `implode()`, `join()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `range()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `sort()`, `rsort()`, `usort()`, `asort()`, `arsort()`, `uasort()`, `ksort()`, `krsort()`, `uksort()`, `natsort()`, `natcasesort()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `current()`, `pos()`, `key()`, `next()`, `prev()`, `reset()`, `end()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `key_exists()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `preg_grep()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `shuffle()`, `array_rand()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `compact()`, `extract()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `max()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `min()` |
+| `noPhpFunctionsThatComputeFromArrays.use` | `array_*()` |
 
 A use is found however it is written: a call, a first-class callable such as `count(...)`, or a callable named in a string or an array. A method is found on any class below the one listed.
 
@@ -43,7 +43,7 @@ These stay allowed, since they are how an array from outside becomes a collectio
 - `array_values()`, `array_keys()` and `iterator_to_array()`, which give the list that `ImmutableList::fromArray()` takes
 - `max()` and `min()` of separate values, which can't be empty
 
-`array_walk()` and `array_walk_recursive()` are left to phpstan-no-array-walks, which suits any project.
+`array_walk()` and `array_walk_recursive()` are left to phpstan-no-array-walk-or-iterator-apply, which suits any project.
 
 ## What it doesn't find
 
